@@ -1,5 +1,3 @@
-Welcome to the Group-5-Final-Project wiki! Here is the code for our final Project! 
-
 int duration2[] = { 100, 200, 100, 200, 100, 400, 100, 100, 100, 100, 200, 100, 500 };
 
 
@@ -13,7 +11,7 @@ int randomArray[20]; //Array that can store up to 100 values
 int inputArray[20]; //Array that can store up to 100 values
 
 const int buzzer = 12; //buzzer pin
-int tonebuzzer[] = {261,329,392,261,329,392,261,329,392};
+int tonebuzzer[] = {261,329,392,261,329,392,261,329,392};//sets tone for buzzer
 void setup() {
 
   pinMode(buzzer,OUTPUT);//sets buzzer as output
@@ -51,8 +49,8 @@ void setup() {
 }
 
 //Initiates the random led sequence
-void loop() {
-  for (int y = 0; y <= 19; y++) {
+void loop() { 
+  for (int y = 0; y <= 19; y++) { //this loop that counts the game turns
     digitalWrite(ledpin[0], HIGH);    //Flashes the LEDs high
     digitalWrite(ledpin[1], HIGH);    //and low to tell the
     digitalWrite(ledpin[2], HIGH);    //user that a new game
@@ -71,13 +69,13 @@ void loop() {
 
 
 
-    for (int y = turn; y <= turn; y++) {
+    for (int y = turn; y <= turn; y++) {//this loops plays the number of turns
       
-      randomArray[y] = random(1, 4);
+      randomArray[y] = random(1, 4);//places a random number in the corresponding array element in randomArray
 
-      for (int x = 0; x <= turn; x++) {
-        
-          for (int y = 0; y < 3; y++) {
+      for (int x = 0; x <= turn; x++) {//generates random light patterns per turn
+                                       //increases number of random flashes by one per turn
+          for (int y = 0; y < 3; y++) {//makes lights flash in a random pattern
             if (randomArray[x] == 1 && ledpin[y] == 8) {
               digitalWrite(ledpin[y], HIGH);
               tone(buzzer, 261);
@@ -110,9 +108,9 @@ void loop() {
 }
 
 void input() {
-  for (int x = 0; x <= turn;) {
-    for (int y = 0; y < 3; y++) {
-      buttonState = digitalRead(buttonpin[y]);
+  for (int x = 0; x <= turn;) {//loops over the user inputs and checks to see if the inputs are correct
+    for (int y = 0; y < 3; y++) {//checks if inputs match the sequence
+      buttonState = digitalRead(buttonpin[y]);//reads the button
       if (buttonState == LOW && buttonpin[y] == 2) {
         digitalWrite(ledpin[0], HIGH);
         tone(buzzer, 261);
@@ -169,7 +167,9 @@ void input() {
 }
 
 void fail() {
-  for (int y = 0; y <= 1; y++) {
+  for (int y = 0; y <= 1; y++) {//if user input fails to match the sequence
+                                 //this loop flashes the LEDs twice while making a tone
+                                 //and starts the game over
     digitalWrite(ledpin[0], HIGH);
     digitalWrite(ledpin[1], HIGH);
     digitalWrite(ledpin[2], HIGH);
@@ -185,3 +185,4 @@ void fail() {
   turn = -1;
 }
 
+  
