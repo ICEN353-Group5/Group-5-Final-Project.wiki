@@ -1,14 +1,13 @@
 int duration2[] = { 100, 200, 100, 200, 100, 400, 100, 100, 100, 100, 200, 100, 500 };
 
-
 int duration[] = { 100, 100, 100, 300, 100, 300 };
 
 int buttonpin[] = { 2, 3, 4 }; //Pins connected to the buttons
 int ledpin[] = { 8, 9, 10 }; //Pins connected to the LEDs 
 int turn = 0; //Turn Counter 
 int buttonState = 0; //Check the buttons push state 
-int randomArray[20]; //Array that can store up to 100 values 
-int inputArray[20]; //Array that can store up to 100 values
+int randomArray[20]; //Array that can store up to 20 values 
+int inputArray[20]; //Array that can store up to 20 values
 
 const int buzzer = 12; //buzzer pin
 int tonebuzzer[] = {261,329,392,261,329,392,261,329,392};//sets tone for buzzer
@@ -17,11 +16,11 @@ void setup() {
   pinMode(buzzer,OUTPUT);//sets buzzer as output
   
   for (int x = 0; x < 3; x++) {
-    pinMode(ledpin[x], OUTPUT);    //Sets LED pins as outputs
+    pinMode(ledpin[x], OUTPUT);    //Sets three LED pins as outputs
   }
   for (int x = 0; x < 3; x++) {
-    pinMode(buttonpin[x], INPUT); //Sets button pins as inputs
-    digitalWrite(buttonpin[x], HIGH); //Sets button pins high
+    pinMode(buttonpin[x], INPUT); //Sets three button pins as inputs
+    digitalWrite(buttonpin[x], HIGH); //Sets three button pins high
   }
 
   //Initiation of the game
@@ -40,9 +39,11 @@ void setup() {
 
     delay(duration2[th]);
     noTone(buzzer); //shuts off buzzer
-    digitalWrite(ledpin[0], LOW);    //Sets all of the LEDs to off
-    digitalWrite(ledpin[1], LOW);    //
-    digitalWrite(ledpin[2], LOW);    //
+
+    //Sets all of the LEDs to off
+    digitalWrite(ledpin[0], LOW);    
+    digitalWrite(ledpin[1], LOW);    
+    digitalWrite(ledpin[2], LOW);    
     delay(25);
   }
   delay(1000);
@@ -107,10 +108,13 @@ void loop() {
   }
 }
 
+
 void input() {
   for (int x = 0; x <= turn;) {//loops over the user inputs and checks to see if the inputs are correct
     for (int y = 0; y < 3; y++) {//checks if inputs match the sequence
       buttonState = digitalRead(buttonpin[y]);//reads the button
+      
+      //button pin 2
       if (buttonState == LOW && buttonpin[y] == 2) {
         digitalWrite(ledpin[0], HIGH);
         tone(buzzer, 261);
@@ -127,7 +131,7 @@ void input() {
         }
         x++;
       }
-
+      //button pin 3
       if (buttonState == LOW && buttonpin[y] == 3) {
         digitalWrite(ledpin[1], HIGH);
         tone(buzzer, 329);
@@ -144,6 +148,7 @@ void input() {
         }
         x++;
       }
+      //button pin 4
       if (buttonState == LOW && buttonpin[y] == 4) {
         digitalWrite(ledpin[2], HIGH);
         tone(buzzer, 392);
@@ -165,6 +170,7 @@ void input() {
   delay(500);
   turn++;
 }
+
 
 void fail() {
   for (int y = 0; y <= 1; y++) {//if user input fails to match the sequence
