@@ -18,5 +18,7 @@ The Simon says machine project was relatively straightforward. Our group met sev
 
 The Arduino can control the LEDs via pins 8, 9 and 10. The 1k resistors are used to protect the LEDs from excessive current that can damage them. Thanks to the interior design of the buttons (see below) the LED is always connected to ground, regardless of if the button is pressed or not. As such, any voltage on pins 8, 9 and 10 will light the corresponding LED. The buttons interact with the Arduino via pins 2, 3 and 4. When the user pushes the button, the buttons are connected to ground, completing the circuit. Since this machine requires very low voltages to run, we simply run it off of USB power provided by the computer used to upload the code. 
 
+When the code is uploaded, the game begins.  An introduction song is played to let the player know that the game has begun.  The Arduino picks a random LED to indicate to the player what button to press to start the game.  If the player presses the right button corresponding to the LED that lit up, then all three LEDs turns on to indicate that the player got it correct and can move on to the next level.  This is continued for 20 levels, in which the game becomes more difficult as all Simon says games become.  If the player is ever incorrect in pressing the correct sequence, a fail command is called upon, to indicate that the player lost the game.  This is shown by all three LEDS blinking twice with the associating sound being played.  The code makes the Arduino resets and begins the game once again.
+
 
 
