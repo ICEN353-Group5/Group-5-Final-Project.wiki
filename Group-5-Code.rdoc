@@ -6,9 +6,9 @@ int turn = 0; //Turn Counter
 
 int buttonState = 0; //Check the buttons push state 
 
-int randomArray[20]; //Array that can store up to 20 values 
+int randomArray [20]; //Array that can store up to 20 values 
 
-int inputArray[20]; 
+int inputArray [20]; 
 
 int duration[] = { 100, 100, 100, 300, 100, 300 };
 
