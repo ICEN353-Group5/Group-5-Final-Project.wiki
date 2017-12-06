@@ -1,12 +1,21 @@
 int buttonpin[] = { 2, 3, 4 }; //Pins connected to the buttons
+
 int ledpin[] = { 8, 9, 10 }; //Pins connected to the LEDs 
+
 int turn = 0; //Turn Counter 
+
 int buttonState = 0; //Check the buttons push state 
+
 int randomArray[20]; //Array that can store up to 20 values 
+
 int inputArray[20]; 
+
 int duration[] = { 100, 100, 100, 300, 100, 300 };
+
 int duration2[] = { 100, 200, 100, 200, 100, 400, 100, 100, 100, 100, 200, 100, 500 };
+
 const int buzzer = 12; //buzzer pin
+
 int tonebuzzer[] = {261,329,392,261,329,392,261,329,392};//sets tone for buzzer
 
 void setup() {
@@ -48,8 +57,10 @@ void setup() {
 }
 
 //Initiates the random led sequence
+
 void loop() { 
   for (int y = 0; y <= 19; y++) { //this loop that counts the game turns
+
     digitalWrite(ledpin[0], HIGH);    //Flashes the LEDs high
     digitalWrite(ledpin[1], HIGH);    //and low to tell the
     digitalWrite(ledpin[2], HIGH);    //user that a new game
@@ -108,7 +119,8 @@ void loop() {
 
 
 void input() {
-  for (int x = 0; x <= turn;) {//loops over the user inputs and checks to see if the inputs are correct
+　　
+  　for (int x = 0; x <= turn;) {//loops over the user inputs and checks to see if the inputs are correct　
     for (int y = 0; y < 3; y++) {//checks if inputs match the sequence
       buttonState = digitalRead(buttonpin[y]);//reads the button
       
