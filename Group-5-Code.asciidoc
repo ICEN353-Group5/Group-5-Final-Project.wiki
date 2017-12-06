@@ -1,16 +1,14 @@
-int duration2[] = { 100, 200, 100, 200, 100, 400, 100, 100, 100, 100, 200, 100, 500 };
-
-int duration[] = { 100, 100, 100, 300, 100, 300 };
-
 int buttonpin[] = { 2, 3, 4 }; //Pins connected to the buttons
 int ledpin[] = { 8, 9, 10 }; //Pins connected to the LEDs 
 int turn = 0; //Turn Counter 
 int buttonState = 0; //Check the buttons push state 
 int randomArray[20]; //Array that can store up to 20 values 
-int inputArray[20]; //Array that can store up to 20 values
-
+int inputArray[20]; 
+int duration[] = { 100, 100, 100, 300, 100, 300 };
+int duration2[] = { 100, 200, 100, 200, 100, 400, 100, 100, 100, 100, 200, 100, 500 };
 const int buzzer = 12; //buzzer pin
 int tonebuzzer[] = {261,329,392,261,329,392,261,329,392};//sets tone for buzzer
+
 void setup() {
 
   pinMode(buzzer,OUTPUT);//sets buzzer as output
@@ -26,7 +24,7 @@ void setup() {
   //Initiation of the game
   randomSeed(analogRead(0));
   for (int th = 0; th < 9; th++) {
-    tone(buzzer, tonebuzzer[th]); //plays tone associated with x
+    tone(buzzer, tonebuzzer[th]); 
     if (th == 0 || th == 3 || th == 6) {
       digitalWrite(ledpin[0], HIGH);  //Sets the LED at pin 8 to on
     }
@@ -131,6 +129,7 @@ void input() {
         }
         x++;
       }
+
       //button pin 3
       if (buttonState == LOW && buttonpin[y] == 3) {
         digitalWrite(ledpin[1], HIGH);
@@ -148,6 +147,7 @@ void input() {
         }
         x++;
       }
+
       //button pin 4
       if (buttonState == LOW && buttonpin[y] == 4) {
         digitalWrite(ledpin[2], HIGH);
